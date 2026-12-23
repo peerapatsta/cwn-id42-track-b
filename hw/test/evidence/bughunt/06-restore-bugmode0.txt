@@ -1,0 +1,27 @@
+# 06 · ยิงชุดค่าขอบซ้ำหลังคืนค่า BUG_MODE=0 (docker compose up -d --build web)
+# เวลา 2026-12-23T13:53:43.990Z  ·  ฐาน URL http://127.0.0.1:3452
+
+ตรง   TC-R1-1    p39.png              คาด WARN     ได้ WARN
+ตรง   TC-R1-2    p40.png              คาด WARN     ได้ WARN
+ตรง   TC-R1-3    p41.png              คาด WARN     ได้ WARN
+ตรง   TC-R1-4    p69.png              คาด WARN     ได้ WARN
+ตรง   TC-R1-5    p70.png              คาด ALERT    ได้ ALERT
+ตรง   TC-R1-6    p71.png              คาด ALERT    ได้ ALERT
+ตรง   TC-R2-1    p34.png              คาด OK       ได้ OK
+ตรง   TC-R2-2    p35.png              คาด WARN     ได้ WARN
+ตรง   TC-R2-3    p36.png              คาด WARN     ได้ WARN
+ตรง   TC-R3-1    p10_w59.png          คาด OK       ได้ OK
+ตรง   TC-R3-2    p10_w60.png          คาด OK       ได้ OK
+ตรง   TC-R3-3    p10_w61.png          คาด INVALID  ได้ INVALID
+ตรง   TC-R4-1    p10_s99.png          คาด INVALID  ได้ INVALID
+ตรง   TC-R4-2    p10_s100.png         คาด OK       ได้ OK
+ตรง   TC-R4-3    p10_s101.png         คาด OK       ได้ OK
+ตรง   TC-PRI-1   p90_w61.png          คาด INVALID  ได้ INVALID
+ตรง   TC-PRI-2   p90_s99.png          คาด INVALID  ได้ INVALID
+ตรง   TC-MOCK-1  house.png            คาด OK       ได้ OK
+
+G3 ชุดด่วน 6 : HTTP 400 · 0 แถว   (ถูกต้อง = 4xx · 0 แถว)
+G3 ชุดด่วน 5 : HTTP 201 · 5 แถว   (ถูกต้อง = 2xx · 5 แถว)
+G6 ที่ 201   : HTTP 429 · Retry-After 60 · 200 แถว   (ถูกต้อง = 429 · 60 · 200 แถว)
+
+สรุป: ค่าขอบที่ไม่ตรง 0 จาก 18 จุด → ระบบกลับมาถูกต้องตามกติกา

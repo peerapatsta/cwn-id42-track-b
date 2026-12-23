@@ -1,0 +1,165 @@
+{
+ "คำอธิบาย": "สถานะที่ได้จริงของค่าขอบ R1 (และ R2 ของแทร็ก B) ทั้งสองโหมด · ยิงด้วย hw/test/e2e รอบเดียวกับ TEST-REPORT.md",
+ "bugmode0": {
+  "at": "2026-12-23T13:51:58.393Z",
+  "rows": [
+   {
+    "tc": "TC-R1-1",
+    "file": "p39.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   },
+   {
+    "tc": "TC-R1-2",
+    "file": "p40.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   },
+   {
+    "tc": "TC-R1-3",
+    "file": "p41.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   },
+   {
+    "tc": "TC-R1-4",
+    "file": "p69.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   },
+   {
+    "tc": "TC-R1-5",
+    "file": "p70.png",
+    "expected": "ALERT",
+    "actual": "ALERT",
+    "match": true
+   },
+   {
+    "tc": "TC-R1-6",
+    "file": "p71.png",
+    "expected": "ALERT",
+    "actual": "ALERT",
+    "match": true
+   },
+   {
+    "tc": "TC-R2-1",
+    "file": "p34.png",
+    "expected": "OK",
+    "actual": "OK",
+    "match": true
+   },
+   {
+    "tc": "TC-R2-2",
+    "file": "p35.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   },
+   {
+    "tc": "TC-R2-3",
+    "file": "p36.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   }
+  ]
+ },
+ "bugmode1": {
+  "at": "2026-12-23T13:53:01.712Z",
+  "rows": [
+   {
+    "tc": "TC-R1-1",
+    "file": "p39.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   },
+   {
+    "tc": "TC-R1-2",
+    "file": "p40.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   },
+   {
+    "tc": "TC-R1-3",
+    "file": "p41.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   },
+   {
+    "tc": "TC-R1-4",
+    "file": "p69.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   },
+   {
+    "tc": "TC-R1-5",
+    "file": "p70.png",
+    "expected": "ALERT",
+    "actual": "WARN",
+    "match": false
+   },
+   {
+    "tc": "TC-R1-6",
+    "file": "p71.png",
+    "expected": "ALERT",
+    "actual": "ALERT",
+    "match": true
+   },
+   {
+    "tc": "TC-R2-1",
+    "file": "p34.png",
+    "expected": "OK",
+    "actual": "OK",
+    "match": true
+   },
+   {
+    "tc": "TC-R2-2",
+    "file": "p35.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   },
+   {
+    "tc": "TC-R2-3",
+    "file": "p36.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   }
+  ]
+ },
+ "bugmode0_restore": {
+  "at": "2026-12-23T13:53:43.990Z",
+  "rows": [
+   {
+    "tc": "TC-R1-4",
+    "file": "p69.png",
+    "expected": "WARN",
+    "actual": "WARN",
+    "match": true
+   },
+   {
+    "tc": "TC-R1-5",
+    "file": "p70.png",
+    "expected": "ALERT",
+    "actual": "ALERT",
+    "match": true
+   },
+   {
+    "tc": "TC-R1-6",
+    "file": "p71.png",
+    "expected": "ALERT",
+    "actual": "ALERT",
+    "match": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "label": "BUG_MODE=1",
+ "track": "B",
+ "base": "http://127.0.0.1:3452",
+ "at": "2026-12-23T13:53:01.712Z",
+ "boundary": [
+  {
+   "tc": "TC-R1-1",
+   "file": "p39.png",
+   "expected": "WARN",
+   "actual": "WARN",
+   "match": true
+  },
+  {
+   "tc": "TC-R1-2",
+   "file": "p40.png",
+   "expected": "WARN",
+   "actual": "WARN",
+   "match": true
+  },
+  {
+   "tc": "TC-R1-3",
+   "file": "p41.png",
+   "expected": "WARN",
+   "actual": "WARN",
+   "match": true
+  },
+  {
+   "tc": "TC-R1-4",
+   "file": "p69.png",
+   "expected": "WARN",
+   "actual": "WARN",
+   "match": true
+  },
+  {
+   "tc": "TC-R1-5",
+   "file": "p70.png",
+   "expected": "ALERT",
+   "actual": "WARN",
+   "match": false
+  },
+  {
+   "tc": "TC-R1-6",
+   "file": "p71.png",
+   "expected": "ALERT",
+   "actual": "ALERT",
+   "match": true
+  },
+  {
+   "tc": "TC-R2-1",
+   "file": "p34.png",
+   "expected": "OK",
+   "actual": "OK",
+   "match": true
+  },
+  {
+   "tc": "TC-R2-2",
+   "file": "p35.png",
+   "expected": "WARN",
+   "actual": "WARN",
+   "match": true
+  },
+  {
+   "tc": "TC-R2-3",
+   "file": "p36.png",
+   "expected": "WARN",
+   "actual": "WARN",
+   "match": true
+  },
+  {
+   "tc": "TC-R3-1",
+   "file": "p10_w59.png",
+   "expected": "OK",
+   "actual": "OK",
+   "match": true
+  },
+  {
+   "tc": "TC-R3-2",
+   "file": "p10_w60.png",
+   "expected": "OK",
+   "actual": "OK",
+   "match": true
+  },
+  {
+   "tc": "TC-R3-3",
+   "file": "p10_w61.png",
+   "expected": "INVALID",
+   "actual": "INVALID",
+   "match": true
+  },
+  {
+   "tc": "TC-R4-1",
+   "file": "p10_s99.png",
+   "expected": "INVALID",
+   "actual": "INVALID",
+   "match": true
+  },
+  {
+   "tc": "TC-R4-2",
+   "file": "p10_s100.png",
+   "expected": "OK",
+   "actual": "OK",
+   "match": true
+  },
+  {
+   "tc": "TC-R4-3",
+   "file": "p10_s101.png",
+   "expected": "OK",
+   "actual": "OK",
+   "match": true
+  },
+  {
+   "tc": "TC-PRI-1",
+   "file": "p90_w61.png",
+   "expected": "INVALID",
+   "actual": "INVALID",
+   "match": true
+  },
+  {
+   "tc": "TC-PRI-2",
+   "file": "p90_s99.png",
+   "expected": "INVALID",
+   "actual": "INVALID",
+   "match": true
+  },
+  {
+   "tc": "TC-MOCK-1",
+   "file": "house.png",
+   "expected": "OK",
+   "actual": "OK",
+   "match": true
+  }
+ ],
+ "g3": {
+  "urgent6": {
+   "status": 201,
+   "rows": 6
+  },
+  "urgent5": {
+   "status": 201,
+   "rows": 5
+  }
+ },
+ "g4": {
+  "first5Urgent": [
+   "true",
+   "true",
+   "true",
+   "true",
+   "false"
+  ],
+  "total": 20
+ },
+ "g5": [
+  {
+   "file": "#2 · p10_poison.png",
+   "status": "ERROR",
+   "attempts": "3"
+  },
+  {
+   "file": "#1 · p10_fail2.png",
+   "status": "OK",
+   "attempts": "3"
+  }
+ ],
+ "g6": {
+  "at200": {
+   "status": 201,
+   "rows": 200
+  },
+  "at201": {
+   "status": 201,
+   "retryAfter": null,
+   "rows": 201
+  },
+  "plus9": {
+   "status": 429,
+   "retryAfter": "120"
+  }
+ },
+ "g7": {}
+}

@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { Pool } from "pg";
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 export const runtime = "nodejs";
@@ -26,8 +26,10 @@ async function currentUser(cookie: string | undefined): Promise<User | null> {
 
 async function submitBatch(form: FormData) {
   "use server";
-  const requestHeaders = await headers();
-  const origin = requestHeaders.get("origin") || `http://127.0.0.1:${process.env.PORT || "3000"}`;
+  // ต้องยิงกลับหา "พอร์ตภายในคอนเทนเนอร์" เสมอ ห้ามใช้ origin ของเบราว์เซอร์
+  // เพราะ origin คือพอร์ตฝั่ง host (เช่น 3430) ซึ่งจากในคอนเทนเนอร์ไม่มีอะไรฟัง -> ECONNREFUSED
+  // อาการเดิม: กดปุ่มส่งงานแล้วขึ้น "ติดต่อระบบส่งงานไม่ได้" ทุกครั้ง
+  const origin = `http://127.0.0.1:${process.env.PORT || "3000"}`;
   const forwarded = new FormData();
   for (const value of form.getAll("files")) {
     if (value instanceof File) forwarded.append("files", value, value.name);

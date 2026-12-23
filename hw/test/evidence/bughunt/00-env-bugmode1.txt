@@ -1,0 +1,17 @@
+=== docker compose -p tcb ps ===
+NAME              IMAGE                COMMAND                  SERVICE     CREATED         STATUS                                     PORTS
+tcb-db-1          postgres:16-alpine   "docker-entrypoint.s…"   db          2 hours ago     Up 2 hours (healthy)                       5432/tcp
+tcb-mock-ai-0-1   tcb-mock-ai-0        "docker-entrypoint.s…"   mock-ai-0   2 hours ago     Up 2 hours (healthy)                       8080/tcp
+tcb-mock-ai-1-1   tcb-mock-ai-1        "docker-entrypoint.s…"   mock-ai-1   2 hours ago     Up 5 minutes (healthy)                     8080/tcp
+tcb-nginx-1       nginx:1.27-alpine    "/docker-entrypoint.…"   nginx       2 hours ago     Up 2 hours                                 80/tcp
+tcb-web-1         tcb-web              "docker-entrypoint.s…"   web         6 seconds ago   Up Less than a second (health: starting)   0.0.0.0:3452->3000/tcp
+
+=== env ของ service web ===
+ENABLE_TEST_API=1
+BUG_MODE=1
+STUDENT_TAG=hw-42b-pnb19o
+MOCK_DELAY_MS=200
+AI_MODE=mock
+
+=== GET /api/health ===
+{"status":"ok"}
