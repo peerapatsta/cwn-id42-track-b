@@ -1,8 +1,61 @@
 {
  "success": true,
- "count": 2,
- "total": 2,
+ "count": 3,
+ "total": 3,
  "results": [
+  {
+   "start": 1797984000,
+   "end": 1797984000,
+   "type": "instance",
+   "source": "instance-67510664",
+   "description": "Instance 67510664 Charges - 1 day",
+   "amount": 1.28,
+   "metadata": {
+    "label": "hw-42b-pnb19o"
+   },
+   "items": [
+    {
+     "start": 1797984000,
+     "end": 1797984000,
+     "type": "gpu",
+     "source": null,
+     "description": "2.169 hours at $0.381/hour",
+     "amount": 0.827,
+     "metadata": {},
+     "items": []
+    },
+    {
+     "start": 1797984000,
+     "end": 1797984000,
+     "type": "disk",
+     "source": null,
+     "description": "2.213 hours at $0.064/hour",
+     "amount": 0.141,
+     "metadata": {},
+     "items": []
+    },
+    {
+     "start": 1797984000,
+     "end": 1797984000,
+     "type": "bwd",
+     "source": null,
+     "description": "8.5 GB Downloaded at $0.036/GB",
+     "amount": 0.309,
+     "metadata": {},
+     "items": []
+    },
+    {
+     "start": 1797984000,
+     "end": 1797984000,
+     "type": "bwu",
+     "source": null,
+     "description": "0.1 GB Uploaded at $0.021/GB",
+     "amount": 0.003,
+     "metadata": {},
+     "items": []
+    }
+   ]
+  },
   {
    "start": 1797984000,
    "end": 1797984000,
