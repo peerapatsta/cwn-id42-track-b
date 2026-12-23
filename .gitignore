@@ -25,3 +25,16 @@ hw/app/logs/*
 # weights ใหญ่: อยู่บน branch evidence-live และแนบเป็น Release asset แทน
 results/*.pt
 results/*.tar.gz
+
+# รอบที่ 2: weights/โมเดล ไปอยู่ใน Release hw-final ไม่เก็บในรีโป
+hw/results/train/weights/
+hw/results/train/ds/
+hw/results/train/hurricane/
+hw/results/train/run/
+hw/results/adapter.tar.gz
+hw/results/adapter/
+hw/results/*.pt
+
+# ผลรอบที่ 1: weights/โมเดล อยู่ใน Release ไม่เก็บในรีโป
+results-run1/*.pt
+results-run1/*.tar.gz
