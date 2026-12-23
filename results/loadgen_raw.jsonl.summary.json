@@ -1,0 +1,38 @@
+{
+ "track": "B",
+ "steps": [
+  {
+   "n": 46,
+   "error_rate": 0.0,
+   "p95_ttft_ms": 1551.9,
+   "p5_speed_tps": 61563.09,
+   "pass": true,
+   "users": 1
+  },
+  {
+   "n": 92,
+   "error_rate": 0.0,
+   "p95_ttft_ms": 1576.5,
+   "p5_speed_tps": 76237.37,
+   "pass": true,
+   "users": 2
+  },
+  {
+   "n": 86,
+   "error_rate": 0.0,
+   "p95_ttft_ms": 3571.0,
+   "p5_speed_tps": 50986.3,
+   "pass": false,
+   "users": 4
+  },
+  {
+   "n": 66,
+   "error_rate": 0.0,
+   "p95_ttft_ms": 9124.7,
+   "p5_speed_tps": 19222.73,
+   "pass": false,
+   "users": 8
+  }
+ ],
+ "max_users_pass": 2
+}
