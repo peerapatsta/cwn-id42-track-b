@@ -1,0 +1,23 @@
+# ⛔ ห้าม commit ของลับเด็ดขาด — หลุด = หัก 10 คะแนน และต้องยกเลิก key ทันที
+.env
+.env.local
+*.env
+!.env.example
+*-state.json
+storage-state*.json
+config.yaml
+*.pem
+*.key
+devtoolSSH
+devtoolSSH.pub
+github_pat_*
+
+# ของที่สร้างใหม่ได้
+node_modules/
+.next/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+hw/app/logs/*
+!hw/app/logs/.gitkeep

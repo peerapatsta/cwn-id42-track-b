@@ -1,0 +1,160 @@
+{
+  "goal": "เว็บ Next.js + PostgreSQL + Dispatcher + NGINX + mock-ai 2 ตัว ตาม APP-SPEC.md ของแบบทดสอบจบการศึกษา CWN (ใช้ร่วม 2 แทร็ก: ข้อ 10 CoolerCheck และข้อ 6 StormEye) พร้อมสคริปต์ฝั่ง GPU และชุดทดสอบ Playwright",
+  "name": "cwn-final-42",
+  "blocks": [
+    {
+      "id": "B01",
+      "title": "โครงโปรเจกต์ + docker compose + .env.example",
+      "size": "S",
+      "depends_on": [],
+      "skill": "cyolo",
+      "difficulty": 1,
+      "output": "docker-compose.yml",
+      "done": "docker compose config ผ่าน มี service ชื่อ web db nginx mock-ai-0 mock-ai-1 ครบ และมี .env.example ตาม APP-SPEC ข้อ 1 โดยพอร์ตเว็บใช้ ${WEB_PORT:-3430}",
+      "exclusive": false
+    },
+    {
+      "id": "B02",
+      "title": "สคีมาฐานข้อมูล + migration + seed บัญชีทดสอบ 4 คน",
+      "size": "S",
+      "depends_on": ["B01"],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "web/db/schema.sql",
+      "done": "ตาราง items มีคอลัมน์ครบตาม APP-SPEC ข้อ 3 และ seed staff1 staff2 reviewer1 admin1 รหัส Hw-test-pass",
+      "exclusive": false
+    },
+    {
+      "id": "B03",
+      "title": "โมดูลกติกา rules: R1-R4 สองแทร็ก + G7 + G9 + G10 พร้อม unit test ตารางค่าขอบ",
+      "size": "M",
+      "depends_on": ["B01"],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/lib/rules.ts",
+      "done": "unit test ผ่านครบทุกแถวของตารางค่าขอบใน APP-SPEC ข้อ 7 ทั้งแทร็ก A และ B",
+      "exclusive": false
+    },
+    {
+      "id": "B04",
+      "title": "API ส่งชุดงาน + ตรวจ G1 G2 G3 G6 (429 + Retry-After)",
+      "size": "M",
+      "depends_on": ["B02", "B03"],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/app/api/batches/route.ts",
+      "done": "ชุด 30 รับ 31 ปฏิเสธ ด่วน 5 รับ 6 ปฏิเสธ P+n มากกว่า 200 ได้ 429 พร้อม Retry-After และชุดที่ถูกปฏิเสธไม่บันทึกรายการใดเลย",
+      "exclusive": false
+    },
+    {
+      "id": "B05",
+      "title": "Dispatcher + Outbox: G4 สี่ต่อหนึ่ง G5 ลองซ้ำ 3 ครั้ง SKIP LOCKED และเลข seq",
+      "size": "M",
+      "depends_on": ["B02"],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/lib/dispatcher.ts",
+      "done": "หยุด dispatcher แล้วส่งปกติ 10 ด่วน 10 เปิดใหม่ ได้ data-seq ที่ด่วนติดกันไม่เกิน 4 ขณะมีปกติรอ และ fail2 ได้ attempts 3 poison ได้ ERROR attempts 3",
+      "exclusive": false
+    },
+    {
+      "id": "B06",
+      "title": "mock-ai-0 mock-ai-1 + nginx.conf least_conn failover log_format",
+      "size": "M",
+      "depends_on": ["B01"],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "nginx/nginx.conf",
+      "done": "ส่ง 30 รายการแล้ว nginx_access.log มี upstream 2 ที่อยู่ และ stop mock-ai-1 แล้วส่ง 20 รายการยังได้ผลครบไม่มี ERROR",
+      "exclusive": false
+    },
+    {
+      "id": "B07",
+      "title": "หน้า login submit results และกล่องแก้ผล พร้อม data-testid ครบ",
+      "size": "M",
+      "depends_on": ["B04"],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "web/app/results/page.tsx",
+      "done": "มี testid ครบตาม APP-SPEC ข้อ 8 และ result-row มี attribute ครบ 9 ตัว แสดงหน้าเดียวไม่แบ่งหน้า",
+      "exclusive": false
+    },
+    {
+      "id": "B08",
+      "title": "หน้า report CSV telemetry และ build-stamp ทุกหน้า",
+      "size": "M",
+      "depends_on": ["B03", "B04"],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "web/app/report/page.tsx",
+      "done": "data-ok-rate ปัดครึ่งขึ้น 1 ตำแหน่ง ตัวหาร 0 เป็น NA data-alert แดงเมื่อต่ำกว่าเกณฑ์เท่านั้น CSV คอลัมน์ตรง และ telemetry มี upstream-row ครบ",
+      "exclusive": false
+    },
+    {
+      "id": "B09",
+      "title": "API ทดสอบ reset และ dispatcher pause + โหมด BUG_MODE=1 ที่ผิด 3 กติกา",
+      "size": "S",
+      "depends_on": ["B04", "B05"],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "web/app/api/test/route.ts",
+      "done": "reset ล้างข้อมูลคงบัญชีและตั้ง seq เป็น 0 pause หยุด dispatcher ได้ และ BUG_MODE=1 ทำให้กติกาผิด 3 ข้อที่ค่าขอบ",
+      "exclusive": false
+    },
+    {
+      "id": "B10",
+      "title": "Live Training Dashboard 4 ช่องสำหรับ timelapse",
+      "size": "M",
+      "depends_on": ["B01"],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "dashboard/index.html",
+      "done": "หน้า 1280x720 มี 4 ช่องตามโจทย์กลางขั้นที่ 4 และมุมจอมีนาฬิกา UTC nonce commit sha และ phase",
+      "exclusive": false
+    },
+    {
+      "id": "B11",
+      "title": "สคริปต์ฝั่งเครื่องเช่า: train eval loadgen failover ตาม protocol",
+      "size": "L",
+      "depends_on": ["B01"],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "ai/loadgen/loadgen.py",
+      "done": "loadgen เขียน loadgen_raw.jsonl ตาม schema ยิงผ่าน 127.0.0.1:8080 มี warmup 10 วินาทีและวัด 60 วินาทีต่อขั้น หยุดเมื่อตก SLO 2 ขั้นติด และ eval เขียน predictions.jsonl ครบตาม manifest",
+      "exclusive": false
+    },
+    {
+      "id": "B12",
+      "title": "ภาพสถาปัตยกรรมระบบ 2 ฝั่งสำหรับ DELIVERY.md",
+      "size": "S",
+      "depends_on": ["B01"],
+      "skill": "image",
+      "difficulty": 1,
+      "output": "docs/architecture.png",
+      "done": "PNG แสดงเครื่องเรา (เว็บ PostgreSQL Dispatcher) กับเครื่องเช่า (NGINX least_conn GPU 0 GPU 1) และลูกศร HTTP พร้อม API key",
+      "exclusive": false
+    },
+    {
+      "id": "B13",
+      "title": "รีวิวทั้งระบบกับ Definition of Done 14 ข้อ",
+      "size": "M",
+      "depends_on": ["B05", "B06", "B07", "B08", "B09"],
+      "skill": "review",
+      "difficulty": 2,
+      "output": "REVIEW.md",
+      "done": "ตรวจครบทั้ง 14 ข้อของ APP-SPEC ข้อ 11 ระบุข้อที่ไม่ผ่านพร้อมไฟล์และบรรทัด และผู้ตรวจยืนยัน APPROVED",
+      "exclusive": false
+    },
+    {
+      "id": "B14",
+      "title": "รวมระบบและทดสอบ Playwright ทุก Test Case พร้อม GIF",
+      "size": "L",
+      "depends_on": ["B10", "B11", "B12", "B13"],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "test/TEST-REPORT.md",
+      "done": "docker compose up จากโฟลเดอร์ clone ใหม่ แล้ว api/health ตอบ 200 ใน 600 วินาที และ Playwright ผ่าน Test Case ขั้นต่ำของโจทย์ครบทุกข้อ พร้อม GIF ทุกข้อ",
+      "exclusive": true
+    }
+  ]
+}

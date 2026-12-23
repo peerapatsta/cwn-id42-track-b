@@ -1,0 +1,81 @@
+services:
+  # เว็บต้องเป็นตัวที่ publish WEB_PORT (APP-SPEC ข้อ 1: GET 127.0.0.1:3430/api/health)
+  # nginx เป็นตัวกระจายไป mock-ai ภายในเครือข่าย ไม่ publish ออกนอก
+  web:
+    build: ./web
+    ports:
+      - "${WEB_PORT:-3430}:3000"
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-42a-gakesk}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-hw-local-key}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://hw:hw@db:5432/hw}
+      GIT_COMMIT: ${GIT_COMMIT:-dev}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      TZ: ${TZ:-Asia/Bangkok}
+    volumes:
+      - ./logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hw
+      POSTGRES_PASSWORD: hw
+      POSTGRES_DB: hw
+      TZ: ${TZ:-Asia/Bangkok}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # initdb รันไฟล์ใน /docker-entrypoint-initdb.d ครั้งแรกที่ volume ว่าง
+      - ./web/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hw -d hw"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./logs:/var/log/nginx
+    restart: unless-stopped
+
+  mock-ai-0:
+    build: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      AI_API_KEY: ${AI_API_KEY:-hw-local-key}
+      UPSTREAM_NAME: mock-ai-0
+      TZ: ${TZ:-Asia/Bangkok}
+    restart: unless-stopped
+
+  mock-ai-1:
+    build: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      AI_API_KEY: ${AI_API_KEY:-hw-local-key}
+      UPSTREAM_NAME: mock-ai-1
+      TZ: ${TZ:-Asia/Bangkok}
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
