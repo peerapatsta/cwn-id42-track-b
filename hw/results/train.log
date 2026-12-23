@@ -1,0 +1,128 @@
+[train] cuda_available=True device_count=2
+[train] train=4000 val=500
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:  70%|██████▉   | 435/625 [00:00<00:00, 4349.40it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 4182.27it/s]
+trainable params: 17,432,576 || all params: 2,144,964,608 || trainable%: 0.8127
+[train] steps/epoch=250 total=250 · วัด validation ทุก 83 step
+[train] เริ่ม 2026-12-23T11:45:35.405Z
+[transformers] Kernels are not supported with `nn.DataParallel`, disabling them. To use them on several GPUs, launch the training with `torchrun` or `accelerate launch`.
+  0%|          | 0/125 [00:00<?, ?it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s][A
+Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  7.89it/s][A
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00,  9.02it/s][AFetching 8 files: 100%|██████████| 8/8 [00:00<00:00,  8.91it/s]
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s][A
+Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:00,  7.58it/s][A
+Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  6.65it/s][AFetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  6.71it/s]
+
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s][A
+Fetching 21 files:   5%|▍         | 1/21 [00:00<00:05,  3.84it/s][A
+Fetching 21 files:  48%|████▊     | 10/21 [00:00<00:00, 21.96it/s][A
+Fetching 21 files:  86%|████████▌ | 18/21 [00:00<00:00, 26.15it/s][AFetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 25.47it/s]
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s][AFetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 827.50it/s]
+Traceback (most recent call last):
+  File "/root/hw/gpu2/trackB/trainB.py", line 595, in <module>
+    main()
+  File "/root/hw/gpu2/trackB/trainB.py", line 591, in main
+    sys.exit(cmd_prep(a) if a.cmd == "prep" else cmd_train(a))
+                                                 ^^^^^^^^^^^^
+  File "/root/hw/gpu2/trackB/trainB.py", line 457, in cmd_train
+    trainer.train()
+  File "/opt/conda/lib/python3.11/site-packages/transformers/trainer.py", line 1591, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/trainer.py", line 1675, in _inner_training_loop
+    self._run_epoch(
+  File "/opt/conda/lib/python3.11/site-packages/transformers/trainer.py", line 1954, in _run_epoch
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/trainer.py", line 2127, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/trainer.py", line 2209, in compute_loss
+    outputs = model(**inputs)
+              ^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/parallel/data_parallel.py", line 196, in forward
+    outputs = self.parallel_apply(replicas, inputs, module_kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/parallel/data_parallel.py", line 213, in parallel_apply
+    return parallel_apply(
+           ^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/parallel/parallel_apply.py", line 144, in parallel_apply
+    output.reraise()
+  File "/opt/conda/lib/python3.11/site-packages/torch/_utils.py", line 803, in reraise
+    raise exception
+StopIteration: Caught StopIteration in replica 0 on device 0.
+Original Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/parallel/parallel_apply.py", line 114, in _worker
+    output = module(*input, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/peft/peft_model.py", line 2425, in forward
+    return self.base_model(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/peft/tuners/tuners_utils.py", line 370, in forward
+    return self.model(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1347, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1169, in forward
+    mm_encoder_outputs["image"]: BaseModelOutputWithDeepstackFeatures = self.get_image_features(
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/utils/generic.py", line 1144, in wrapper
+    return func(*args, **translated)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1032, in get_image_features
+    pixel_values = pixel_values.type(self.visual.dtype)
+                                     ^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/modeling_utils.py", line 913, in dtype
+    return next(param.dtype for param in self.parameters() if param.is_floating_point())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+  0%|          | 0/125 [00:09<?, ?it/s]

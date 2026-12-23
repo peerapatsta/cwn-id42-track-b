@@ -1,0 +1,6 @@
+hw-42b-pnb19o
+nonce=pnb19okkrlt4
+run=2
+created_utc=2026-12-23T11:15:10Z
+note=heartbeat.jsonl คือโซ่ของรอบที่ 2 (รันคืนวันที่ 23 ธ.ค. 2569) · โซ่ของรอบที่ 1 เก็บไว้ครบทุกไบต์ที่ heartbeat-run1.jsonl
+note2=รอบที่ 2 เทรนและวัดใหม่ทั้งหมดเพื่อแก้ข้อผิดพลาดของรอบที่ 1 (request_id ไม่ได้อ่านจาก header · พอร์ต upstream ผิด · failover ไม่ได้ดับ upstream จริง · ไม่มี timelapse)

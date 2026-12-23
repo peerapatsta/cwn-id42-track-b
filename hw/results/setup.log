@@ -1,0 +1,94 @@
+=== [11:21:41] torch เดิม ===
+torch 2.8.0+cu128 cuda True 2
+=== [11:21:43] ติดตั้ง vllm (ลากtorch/transformers ของตัวเองมา — ต้องทำก่อน peft) ===
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+vllm 0.35.0
+transformers 5.25.1
+=== [11:25:40] ติดตั้ง peft/datasets/accelerate ===
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+peft 0.22.0 datasets 5.2.0
+=== [11:25:55] ดาวน์โหลดโมเดล Qwen3-VL-2B-Instruct ===
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:00<00:02,  4.55it/s]Fetching 12 files:   8%|▊         | 1/12 [00:34<06:24, 34.98s/it]
+[ล้ม] TypeError process() takes no keyword arguments
+=== [11:26:31] ดาวน์โหลด dataset พายุ ===
+[ลองไม่ผ่าน] jonathan-roberts1/Satellite-Images-of-Hurricane-Damage TypeError process() takes no keyword arguments
+=== [11:26:32] แตกชุดวัดผลลับ ===
+แตกแล้ว 201 ไฟล์
+  จำนวนภาพ: 200
+id,sha256
+00cd7792,a74e032881587f93700f60ca537d54f60f045ab67de7fe27e05a7fe7dd61447a
+=== [11:26:32] setup แทร็ก B จบ ===
+0, NVIDIA GeForce RTX 3090, 1 MiB
+1, NVIDIA GeForce RTX 3090, 1 MiB
+overlay          80G   18G   63G  23% /
+[11:42:28] === setup แทร็ก B เริ่ม · HOME=/root · python=/opt/conda/bin/python3 ===
+[11:42:28] apt: nginx ffmpeg procps psmisc iproute2 lsof unzip curl jq git
+debconf: delaying package configuration, since apt-utils is not installed
+Selecting previously unselected package lsof.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 17584 files and directories currently installed.)
+Preparing to unpack .../0-lsof_4.93.2+dfsg-1.1build2_amd64.deb ...
+Unpacking lsof (4.93.2+dfsg-1.1build2) ...
+Selecting previously unselected package psmisc.
+Preparing to unpack .../1-psmisc_23.4-2build3_amd64.deb ...
+Unpacking psmisc (23.4-2build3) ...
+Selecting previously unselected package libonig5:amd64.
+Preparing to unpack .../2-libonig5_6.9.7.1-2build1_amd64.deb ...
+Unpacking libonig5:amd64 (6.9.7.1-2build1) ...
+Selecting previously unselected package libjq1:amd64.
+Preparing to unpack .../3-libjq1_1.6-2.1ubuntu3.4_amd64.deb ...
+Unpacking libjq1:amd64 (1.6-2.1ubuntu3.4) ...
+Selecting previously unselected package jq.
+Preparing to unpack .../4-jq_1.6-2.1ubuntu3.4_amd64.deb ...
+Unpacking jq (1.6-2.1ubuntu3.4) ...
+Selecting previously unselected package unzip.
+Preparing to unpack .../5-unzip_6.0-26ubuntu3.2_amd64.deb ...
+Unpacking unzip (6.0-26ubuntu3.2) ...
+Setting up psmisc (23.4-2build3) ...
+Setting up unzip (6.0-26ubuntu3.2) ...
+Setting up lsof (4.93.2+dfsg-1.1build2) ...
+Setting up libonig5:amd64 (6.9.7.1-2build1) ...
+Setting up libjq1:amd64 (1.6-2.1ubuntu3.4) ...
+Setting up jq (1.6-2.1ubuntu3.4) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.10) ...
+[11:42:33] pip: vllm + peft + datasets + accelerate + matplotlib (ใช้เวลา 5-12 นาที)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[ok] torch 2.14.0+cu130 | transformers 5.25.1 | peft 0.22.0
+[ok] vllm 0.35.0
+[11:43:08] ตรวจ CUDA (ต้องได้ True 2)
+cuda_available True device_count 2
+  GPU 0 NVIDIA GeForce RTX 3090 23.6 GB
+  GPU 1 NVIDIA GeForce RTX 3090 23.6 GB
+[11:43:10] ดาวน์โหลด Qwen/Qwen3-VL-2B-Instruct -> /root/hw/models/base (~4 GB)
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:00<00:03,  3.28it/s]Fetching 12 files:  33%|███▎      | 4/12 [00:00<00:00, 11.45it/s]Fetching 12 files:  50%|█████     | 6/12 [00:00<00:00, 12.36it/s]Fetching 12 files:  67%|██████▋   | 8/12 [00:00<00:00,  9.52it/s]Fetching 12 files:  83%|████████▎ | 10/12 [00:01<00:00, 10.50it/s]Fetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  5.25it/s]Fetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  6.82it/s]
+[ok] /root/hw/models/base
+4.0G	/root/hw/models/base
+[11:43:13] เตรียม dataset · เขียนภาพเป็นไฟล์ · split.json · DATA-CARD.md · prompt.md
+[prep] โหลด jonathan-roberts1/Satellite-Images-of-Hurricane-Damage split=train
+Generating train split:   0%|          | 0/10000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 10000/10000 [00:00<00:00, 135245.59 examples/s]
+[prep] ทั้งหมด 10000 ภาพ · label 0=5000 1=5000
+[prep] เลือก train=4000 val=500 (ต้องเป็น 4000 / 500)
+[prep] train 500/4000 (0s)
+[prep] train 1000/4000 (0s)
+[prep] train 1500/4000 (1s)
+[prep] train 2000/4000 (1s)
+[prep] train 2500/4000 (1s)
+[prep] train 3000/4000 (1s)
+[prep] train 3500/4000 (2s)
+[prep] train 4000/4000 (2s)
+[prep] val 500/500 (2s)
+[prep] เขียน split.json · DATA-CARD.md · prompt.md · /root/hw/state
+  train images = 4000 (ควรเป็น 4000)
+  val   images = 500 (ควรเป็น 500)
+[11:43:24] hidden_eval = 200 ภาพ
+[11:43:24] สร้าง manifest.csv + manifest.json + ORDER
+[manifest] อ่าน /root/hw/hidden_eval/manifest.csv -> 200 รายการ
+[manifest] ok 200 รายการ · /root/hw/results/quality/manifest.csv · /root/hw/results/quality/manifest.json
+[manifest] 3 id แรกตาม ORDER: 4c8e5c6b, 905da83f, 8c4a2c2b
+[11:43:24] เตรียม nginx
+nginx: the configuration file /root/hw/nginx/active.conf syntax is ok
+nginx: configuration file /root/hw/nginx/active.conf test is successful
+[11:43:24] nginx -t ผ่าน
+[11:43:24] === setup แทร็ก B เสร็จ ===
+ถัดไป:  bash /root/hw/gpu2/common/recorder_wrap.sh phase train
+        bash /root/hw/gpu2/trackB/runB.sh train
