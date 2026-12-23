@@ -1,0 +1,114 @@
+{
+ "success": true,
+ "count": 2,
+ "total": 2,
+ "results": [
+  {
+   "start": 1797984000,
+   "end": 1797984000,
+   "type": "instance",
+   "source": "instance-67456300",
+   "description": "Instance 67456300 Charges - 1 day",
+   "amount": 1.594,
+   "metadata": {
+    "label": "hw-42b-pnb19o"
+   },
+   "items": [
+    {
+     "start": 1797984000,
+     "end": 1797984000,
+     "type": "gpu",
+     "source": null,
+     "description": "3.748 hours at $0.400/hour",
+     "amount": 1.499,
+     "metadata": {},
+     "items": []
+    },
+    {
+     "start": 1797984000,
+     "end": 1797984000,
+     "type": "disk",
+     "source": null,
+     "description": "3.748 hours at $0.022/hour",
+     "amount": 0.083,
+     "metadata": {},
+     "items": []
+    },
+    {
+     "start": 1797984000,
+     "end": 1797984000,
+     "type": "bwd",
+     "source": null,
+     "description": "4.1 GB Downloaded at $0.003/GB",
+     "amount": 0.011,
+     "metadata": {},
+     "items": []
+    },
+    {
+     "start": 1797984000,
+     "end": 1797984000,
+     "type": "bwu",
+     "source": null,
+     "description": "0.3 GB Uploaded at $0.004/GB",
+     "amount": 0.001,
+     "metadata": {},
+     "items": []
+    }
+   ]
+  },
+  {
+   "start": 1797897600,
+   "end": 1797897600,
+   "type": "instance",
+   "source": "instance-67371657",
+   "description": "Instance 67371657 Charges - 1 day",
+   "amount": 0.149,
+   "metadata": {
+    "label": "hw-42b-pnb19o"
+   },
+   "items": [
+    {
+     "start": 1797897600,
+     "end": 1797897600,
+     "type": "gpu",
+     "source": null,
+     "description": "0.419 hours at $0.333/hour",
+     "amount": 0.14,
+     "metadata": {},
+     "items": []
+    },
+    {
+     "start": 1797897600,
+     "end": 1797897600,
+     "type": "disk",
+     "source": null,
+     "description": "0.427 hours at $0.022/hour",
+     "amount": 0.009,
+     "metadata": {},
+     "items": []
+    },
+    {
+     "start": 1797897600,
+     "end": 1797897600,
+     "type": "bwd",
+     "source": null,
+     "description": "Bandwidth (download)",
+     "amount": 0.0,
+     "metadata": {},
+     "items": []
+    },
+    {
+     "start": 1797897600,
+     "end": 1797897600,
+     "type": "bwu",
+     "source": null,
+     "description": "Bandwidth (upload)",
+     "amount": 0.0,
+     "metadata": {},
+     "items": []
+    }
+   ]
+  }
+ ],
+ "next_token": null
+}

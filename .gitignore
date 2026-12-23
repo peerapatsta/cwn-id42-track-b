@@ -21,3 +21,7 @@ __pycache__/
 *.pyc
 hw/app/logs/*
 !hw/app/logs/.gitkeep
+
+# weights ใหญ่: อยู่บน branch evidence-live และแนบเป็น Release asset แทน
+results/*.pt
+results/*.tar.gz

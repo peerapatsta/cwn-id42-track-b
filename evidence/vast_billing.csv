@@ -1,0 +1,11 @@
+start,end,type,source,description,amount
+1797984000,1797984000,instance,instance-67456300,Instance 67456300 Charges - 1 day,1.594
+1797984000,1797984000,gpu,,3.748 hours at $0.400/hour,1.499
+1797984000,1797984000,disk,,3.748 hours at $0.022/hour,0.083
+1797984000,1797984000,bwd,,4.1 GB Downloaded at $0.003/GB,0.011
+1797984000,1797984000,bwu,,0.3 GB Uploaded at $0.004/GB,0.001
+1797897600,1797897600,instance,instance-67371657,Instance 67371657 Charges - 1 day,0.149
+1797897600,1797897600,gpu,,0.419 hours at $0.333/hour,0.14
+1797897600,1797897600,disk,,0.427 hours at $0.022/hour,0.009
+1797897600,1797897600,bwd,,Bandwidth (download),0.0
+1797897600,1797897600,bwu,,Bandwidth (upload),0.0
