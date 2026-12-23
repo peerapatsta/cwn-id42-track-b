@@ -10,7 +10,7 @@ const pool = (g.__cwnPool ??= new Pool({ connectionString: process.env.DATABASE_
 
 type User = { id: number; username: string; role: string; unit: string | null };
 type Item = {
-  id: number; unit: string; urgent: boolean; status: string; original_status: string | null;
+  id: number; batch_id: string; unit: string; urgent: boolean; status: string; original_status: string | null;
   seq: number | null; attempts: number; upstream: string | null; request_id: string | null;
   filename: string; created_at: Date;
 };
@@ -40,8 +40,8 @@ export default async function ResultsPage({ searchParams }: { searchParams?: Pro
   const isReviewer = user.role === "reviewer";
   const isAdmin = user.role === "admin";
   const result = isReviewer || isAdmin
-    ? await pool.query<Item>("SELECT id::int, unit, urgent, status, original_status, seq::int, attempts, upstream, request_id, filename, created_at FROM items ORDER BY created_at DESC, id DESC")
-    : await pool.query<Item>("SELECT id::int, unit, urgent, status, original_status, seq::int, attempts, upstream, request_id, filename, created_at FROM items WHERE unit = $1 ORDER BY created_at DESC, id DESC", [user.unit]);
+    ? await pool.query<Item>("SELECT id::int, batch_id, unit, urgent, status, original_status, seq::int, attempts, upstream, request_id, filename, created_at FROM items ORDER BY created_at DESC, id DESC")
+    : await pool.query<Item>("SELECT id::int, batch_id, unit, urgent, status, original_status, seq::int, attempts, upstream, request_id, filename, created_at FROM items WHERE unit = $1 ORDER BY created_at DESC, id DESC", [user.unit]);
   const params = await searchParams;
   return <main>
     <h1>ผลการตรวจ</h1>
@@ -49,7 +49,7 @@ export default async function ResultsPage({ searchParams }: { searchParams?: Pro
     <p>เข้าสู่ระบบในชื่อ {user.username}</p>
     <section aria-label="ผลการส่งงาน">
       {result.rows.map((item) => <article key={item.id} data-testid="result-row"
-        data-item={item.id} data-unit={item.unit} data-urgent={String(item.urgent)} data-status={item.status}
+        data-item={item.id} data-batch={item.batch_id} data-unit={item.unit} data-urgent={String(item.urgent)} data-status={item.status}
         data-original-status={item.original_status ?? ""} data-seq={item.seq ?? ""} data-attempts={item.attempts}
         data-upstream={item.upstream ?? ""} data-request-id={item.request_id ?? ""}>
         <h2>#{item.id} · {item.filename}</h2>
@@ -57,6 +57,7 @@ export default async function ResultsPage({ searchParams }: { searchParams?: Pro
           {item.original_status && ` (ผลเดิม ${item.original_status})`}</p>
         <p>ลำดับ {item.seq ?? "รอจัดคิว"} · ลอง {item.attempts} ครั้ง · upstream {item.upstream ?? "—"}
           {item.request_id && ` · request ${item.request_id}`}</p>
+        <p><a data-testid="batch-open" href={`/batch/${item.batch_id}`}>ดูรายละเอียดชุดงาน</a></p>
         {isReviewer && <details>
           <summary><span data-testid="override-open">แก้ผล</span></summary>
           <form action="/api/items/override" method="post">

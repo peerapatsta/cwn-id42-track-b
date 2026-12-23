@@ -8,7 +8,7 @@
 // พฤติกรรมบังคับ
 //   ชื่อไฟล์มี "poison" → 500 ทุกครั้ง
 //   ชื่อไฟล์มี "fail2"  → 500 สองครั้งแรก "ของ item_id นั้น" แล้วสำเร็จครั้งที่ 3
-//   ทุกคำตอบแนบ X-Upstream และ X-Request-Id
+//   ทุกคำตอบแนบ X-Upstream (X-Request-Id ให้ NGINX เป็นผู้ใส่ ไม่ตั้งซ้ำที่นี่)
 //
 // ⚠️ ตัวนับ fail2 ต้องเป็นของ "item นั้น" รวมทุก upstream
 // ถ้านับในหน่วยความจำของแต่ละ process จะพังเมื่อ least_conn สลับ upstream:
@@ -72,7 +72,7 @@ function handle(body) {
       raw: { p_pct: p, summary_th: summary },
       // S และ W ไม่อยู่ในชื่อไฟล์ — web ต้องอ่านจากไฟล์ภาพจริงเอง (APP-SPEC ข้อ 6)
       answer: {
-        label: p >= 50 ? "damaged" : "intact",
+        label: p >= 50 ? "damaged" : "undamaged",
         p_pct: p,
         summary_len: [...summary].length,
       },
@@ -95,7 +95,8 @@ function handle(body) {
 const server = http.createServer((req, res) => {
   const rid = req.headers["x-request-id"] || randomUUID();
   res.setHeader("X-Upstream", NAME);
-  res.setHeader("X-Request-Id", rid);
+  // ไม่ตั้ง X-Request-Id เอง: nginx.conf มี `add_header X-Request-Id $request_id always`
+  // ถ้า upstream ตั้งซ้ำ ค่าที่ client เห็นจะกลายเป็น "<id>, <id>" แล้ว data-request-id ผิดรูปแบบ
 
   if (req.method === "GET" && req.url === "/healthz") {
     res.writeHead(200, { "Content-Type": "application/json" });

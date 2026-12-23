@@ -9,6 +9,10 @@ const REQUEST_TIMEOUT_MS = 60_000; // G5: เกิน 60 วิ = ล้มเ�
 const STALE_PROCESSING_MS = REQUEST_TIMEOUT_MS + 30_000;
 const POLL_MS = 100;
 const CONCURRENCY = Number(process.env.DISPATCH_CONCURRENCY ?? 4);
+/** แทร็ก A: ค่าเดียวที่พนักงานเลือกและใช้ตลอด (0.10–0.90) · ส่งไปใน body ตาม API contract ของฝั่ง GPU */
+const CONF_THRESHOLD = Number.isFinite(Number(process.env.CONF_THRESHOLD))
+  ? Number(process.env.CONF_THRESHOLD)
+  : 0.25;
 
 export interface PickedItem {
   id: number;
@@ -129,6 +133,17 @@ interface AiResult {
   imageStats?: AiInput["imageStats"];
 }
 
+/**
+ * NGINX ใส่ `add_header X-Request-Id/X-Upstream ... always` ของตัวเองต่อท้ายค่าที่ upstream ส่งมา
+ * ทำให้ header อาจมาเป็น "ค่าของ upstream, ค่าของ nginx" · ใช้ค่าแรกเสมอ
+ * (ไม่งั้น data-request-id จะกลายเป็น "<id>, <id>" และ data-upstream จะไม่ตรงกับชื่อ mock-ai-N)
+ */
+function firstHeaderValue(v: string | null): string | null {
+  if (!v) return null;
+  const first = v.split(",")[0].trim();
+  return first || null;
+}
+
 async function callAi(item: PickedItem): Promise<AiResult> {
   const base = (process.env.AI_BASE_URL ?? "http://nginx:8080").replace(/\/+$/, "");
   const url = base + (hooks.path ?? "/predict");
@@ -148,12 +163,21 @@ async function callAi(item: PickedItem): Promise<AiResult> {
       body = input.body;
       if (input.contentType) headers["Content-Type"] = input.contentType;
     } else {
-      body = JSON.stringify({ item_id: item.id, filename: item.filename, attempt: item.attempts });
+      // API contract เดียวกับฝั่ง GPU: { item_id, filename, track, conf_threshold?, attempt }
+      // ไม่ส่ง track ไป mock-ai จะถือว่าเป็น "A" เสมอ → แทร็ก B ได้ answer ของแทร็ก A
+      const trk = track();
+      body = JSON.stringify({
+        item_id: item.id,
+        filename: item.filename,
+        track: trk,
+        attempt: item.attempts,
+        ...(trk === "A" ? { conf_threshold: CONF_THRESHOLD } : {}),
+      });
       headers["Content-Type"] = "application/json";
     }
     const res = await fetch(url, { method: "POST", headers, body, signal: ctl.signal });
-    upstream = res.headers.get("x-upstream");
-    requestId = res.headers.get("x-request-id");
+    upstream = firstHeaderValue(res.headers.get("x-upstream"));
+    requestId = firstHeaderValue(res.headers.get("x-request-id"));
     if (res.status !== 200) {
       await res.arrayBuffer().catch(() => {});
       return { ok: false, upstream, requestId };

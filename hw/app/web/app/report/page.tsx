@@ -66,7 +66,7 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
     <form method="get"><label htmlFor="report-date">วันที่ </label><input id="report-date" data-testid="report-date" name="date" type="date" defaultValue={date} /><button type="submit">แสดง</button></form>
     <a data-testid="report-export-csv" href={href} download={`report-${date}.csv`}>ส่งออก CSV</a>
     <table><thead><tr><th>หน่วย</th><th>OK rate</th><th>Alert</th><th>รวม</th></tr></thead><tbody>
-      {rows.map(({ unit, counts, total, rate, red }) => <tr key={unit} data-testid="report-row" data-unit={unit} data-ok-rate={rate} data-alert={red ? "red" : "ok"} data-total={total} data-n-ok={counts.ok} data-n-warn={counts.warn} data-n-alert={counts.alert} data-n-invalid={counts.invalid} data-n-error={counts.error}>
+      {rows.map(({ unit, counts, total, rate, red }) => <tr key={unit} data-testid="report-row" data-unit={unit} data-ok-rate={rate} data-alert={red ? "red" : "none"} data-total={total} data-n-ok={counts.ok} data-n-warn={counts.warn} data-n-alert={counts.alert} data-n-invalid={counts.invalid} data-n-error={counts.error}>
         <td>{unit}</td><td>{rate}%</td><td style={{ color: red ? "red" : "inherit" }}>{counts.alert}</td><td>{total}</td>
       </tr>)}
     </tbody></table>

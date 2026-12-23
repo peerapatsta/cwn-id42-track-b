@@ -29,7 +29,8 @@ export default async function TelemetryPage() {
 
   const [pendingResult, upstreamResult] = await Promise.all([
     pool.query<{ pending: number }>(
-      "SELECT count(*)::int AS pending FROM items WHERE status IN ('QUEUED', 'PROCESSING')",
+      // telemetry-pending = "จำนวนรายการปกติที่ QUEUED + PROCESSING" (ไม่นับชุดด่วน · ตรงกับ P ของ G6)
+      "SELECT count(*)::int AS pending FROM items WHERE urgent = FALSE AND status IN ('QUEUED', 'PROCESSING')",
     ),
     pool.query<{ upstream: string; count: number; last_at: Date | null; last_status: string | null }>(
       `SELECT upstream, count(*)::int AS count,
