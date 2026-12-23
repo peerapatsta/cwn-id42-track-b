@@ -174,6 +174,7 @@
 | EC-1 | Test Case ที่ความรุนแรง **สูง** ผ่านทั้งหมด | **100%** (31 จาก 31 ข้อที่ทำเครื่องหมาย `ส`) | `TEST-REPORT.md` |
 | EC-2 | Test Case ทั้งหมดผ่าน | **≥ 95%** (≥ 41 จาก 43 ข้อ) | `TEST-REPORT.md` |
 | EC-3 | บั๊กระดับ Blocker / Critical ที่ยังค้าง | **= 0 ข้อ** (รวมถึง F-01 และ F-02 ใน `EXPLORATION.md`) | ตารางบั๊กใน `TEST-REPORT.md` |
+| FR-22 | FR | `batch-summary`: จำนวนรายการต่อสถานะ + `summary_th` ของ 3 รายการที่ `p_pct` สูงสุด (เท่ากันเรียงตาม `data-seq`) | TC-SUM-1 · TC-SUM-2 | 2 |
 | EC-4 | `GET /api/health` ตอบ 200 จาก repository ที่ clone ใหม่ | **≤ 600 วินาที** นับจาก `docker compose up -d --build` | TC-OPS-1 |
 | EC-5 | ชุด 30 รายการได้สถานะสุดท้ายครบ | **≤ 60 วินาที** และ `ERROR` = 0 แถว | TC-G1-1 |
 | EC-6 | `BUG_MODE=1` ตรวจพบกติกาที่ผิด | **≥ 3 กติกา จาก 3** | TC-BUG-1 · `BUG-HUNT.md` |

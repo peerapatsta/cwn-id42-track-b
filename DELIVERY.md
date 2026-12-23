@@ -115,3 +115,27 @@ for i, l in enumerate(open('evidence/live/heartbeat.jsonl','rb').read().split(b'
 print('โซ่ต่อเนื่องครบ')
 PY
 ```
+
+## 6. ตาราง User Story → Requirement → Test Case → ผล (ทุกเรื่องที่เป็น Must)
+
+สร้างอัตโนมัติด้วย `work/make_e3a.py` จาก `hw/docs/REQUIREMENTS.md` หัวข้อ 4 · `hw/test/TEST-PLAN.md` หัวข้อ 3.1 · `hw/test/TEST-REPORT.md`
+จำนวนเรื่องที่เป็น Must = **16** เรื่อง · ทุกเรื่องมี Requirement และ Test Case อย่างน้อย 1 ข้อ
+
+| User Story | ลำดับความสำคัญ | Requirement | Test Case | ผล |
+|---|---|---|---|---|
+| **US-01** เข้าสู่ระบบ | Must | FR-01 · FR-02 · BR-G12 | `TC-G12-1` · `TC-G8-1` · `TC-SEC-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-02** ส่งชุด 1–30 ภาพ | Must | FR-03 · FR-04 · FR-05 · BR-G1 | `TC-G1-1` · `TC-UI-2` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-03** ไฟล์ผิดชนิด/ใหญ่เกิน → ปฏิเสธทั้งชุด | Must | FR-03 · FR-04 · BR-G2 | `TC-G2-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-04** ชุดด่วน ≤ 5 ภาพ | Must | FR-03 · FR-04 · FR-10 · BR-G3 | `TC-BUG-1` · `TC-G3-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-05** คิวเต็ม → 429 + `Retry-After` | Must | FR-04 · FR-16 · BR-G6 | `TC-BUG-1` · `TC-G6-1` · `TC-TEL-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-06** เห็นผลและสถานะของภาพที่ส่ง | Must | FR-08 · FR-10 · BR-R1 · BR-R2 · BR-R3 · BR-R4 · BR-G7 | `TC-BUG-1` · `TC-DSP-1` · `TC-G7-1` · `TC-PRI-1` · `TC-PRI-2` · `TC-R1-1` · `TC-R1-6` · `TC-R2-1` · `TC-R2-2` · `TC-R2-3` · `TC-R3-1` · `TC-R3-2` · `TC-R3-3` · `TC-R4-1` · `TC-R4-2` · `TC-R4-3` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-07** เห็นเฉพาะพื้นที่ของตัวเอง | Must | FR-02 · FR-10 · BR-G12 | `TC-G12-1` · `TC-G8-1` · `TC-SEC-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-08** ลองซ้ำ ≤ 3 ครั้ง แล้วขึ้น `ERROR` | Must | FR-07 · FR-09 · FR-20 · BR-G5 | `TC-DSP-1` · `TC-G5-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-09** ผู้ตรวจทานเห็นทุกพื้นที่ในหน้าเดียว | Must | FR-10 · NFR-07 · BR-G12 | `TC-G12-1` · `TC-G8-1` · `TC-SEC-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-10** ด่วนไม่เบียดปกติ (4 : 1) | Must | FR-06 · FR-10 · BR-G4 | `TC-G4-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-11** แก้ผล เหตุผล ≥ 10 ตัวอักษร | Must | FR-11 · FR-12 · BR-G8 | `TC-G8-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-13** รายงานรายวันแยกหน่วยงาน | Must | FR-13 · BR-G9 · NFR-09 | `TC-G11-1` · `TC-G9-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-14** อัตราปกติและสีแดง | Must | FR-14 · BR-G9 · BR-G10 | `TC-G10-1` · `TC-G11-1` · `TC-G9-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-15** ส่งออก CSV | Must | FR-15 · BR-G11 | `TC-G11-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-16** `batch-summary` 3 อันดับ `p_pct` สูงสุด | Must | FR-22 · FR-08 | `TC-SUM-1` · `TC-SUM-2` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
+| **US-17** `/telemetry` + สิทธิ์ผู้ดูแลระบบ | Must | FR-02 · FR-16 · FR-21 · BR-G12 | `TC-G12-1` · `TC-G8-1` · `TC-SEC-1` | ยังไม่ได้รัน (ดู `hw/test/TEST-REPORT.md`) |
