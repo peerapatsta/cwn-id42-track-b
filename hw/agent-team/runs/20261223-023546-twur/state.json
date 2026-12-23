@@ -1,0 +1,303 @@
+{
+ "run_id": "20261223-023546-twur",
+ "mode": "run",
+ "goal": "เติมส่วนที่ยังขาดของเว็บ CWN ให้ผ่านประตูรับ verify.py ทุกด่าน · โครงพื้นฐาน (docker compose · Next.js · mock-ai · nginx · schema · rules) ทำเสร็จและผ่านด่านแล้ว ห้ามรื้อ · อ่าน APP-SPEC.md ในโฟลเดอร์เดียวกันเป็นสัญญาเดียวที่ยึด",
+ "created": "2026-12-23T02:35:46+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B07": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B07",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/cwn-final-42/app",
+    "timeout": 600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: เติมส่วนที่ยังขาดของเว็บ CWN ให้ผ่านประตูรับ verify.py ทุกด่าน · โครงพื้นฐาน (docker compose · Next.js · mock-ai · nginx · schema · rules) ทำเสร็จและผ่านด่านแล้ว ห้ามรื้อ · อ่าน APP-SPEC.md ในโฟลเดอร์เดียวกันเป็นสัญญาเดียวที่ยึด\nคุณรับผิดชอบบล็อก B07 (1 ใน 6 บล็อก): หน้า login + submit + results พร้อม data-testid และสิทธิ์ตาม G12\nรายละเอียดงาน: สร้าง web/app/login/page.tsx (testid: login-username login-password login-submit login-error), web/app/submit/page.tsx (submit-files เป็น input type=file multiple, submit-urgent เป็น checkbox, submit-send, submit-error) และเติม web/app/results/page.tsx ที่มีอยู่แล้วให้ครบ (result-row พร้อม data-item data-unit data-urgent data-status data-original-status data-seq data-attempts data-upstream data-request-id, ปุ่ม override-open, กล่องแก้ผล override-status override-reason override-submit override-error). ล็อกอินด้วยบัญชีที่ seed ไว้ใน web/db/schema.sql รหัสผ่าน Hw-test-pass ทุกบัญชี. G12: staff เห็นเฉพาะ unit ตัวเอง, reviewer เห็นทุก unit และแก้ผลได้, admin เปิดได้แค่ /telemetry. ไม่มีสิทธิ์ให้ redirect /login หรือ 403. /results แสดงทุกแถวในหน้าเดียวไม่แบ่งหน้า รายการใหม่อยู่บน. อย่าแก้ web/lib/rules.ts และอย่าแตะ docker-compose.yml nginx/ mock-ai/ ที่ผ่านด่านแล้ว\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn-final-42/app/web/app/login/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn-final-42/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): รัน `python3 verify.py B07` ในโฟลเดอร์งานแล้วต้องขึ้น ok ทุกบรรทัดและปิดท้ายว่า 'บล็อกที่ยังไม่ผ่าน : -' · ต้องรันจริงและแปะผลลัพธ์กลับมา ห้ามรายงานว่าเสร็จถ้ายังไม่ได้รัน\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/login/page.tsx\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-23T02:35:51+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "เขียนไฟล์ `web/app/login/page.tsx` แล้ว แต่ยังไม่ผ่านเกณฑ์: `python3 verify.py B07` แจ้งว่าไม่พบ `web/app/submit/page.tsx` (และมีไฟล์อื่นใน B07 ที่อยู่นอกขอบเขตแก้ไขของผม)",
+   "error": "",
+   "out": "/workspace/.agent-team/20261223-023546-twur/out/B07.md",
+   "ended": "2026-12-23T02:36:22+07:00",
+   "duration_s": 31.2,
+   "review": null
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B11",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/cwn-final-42/app",
+    "timeout": 600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: เติมส่วนที่ยังขาดของเว็บ CWN ให้ผ่านประตูรับ verify.py ทุกด่าน · โครงพื้นฐาน (docker compose · Next.js · mock-ai · nginx · schema · rules) ทำเสร็จและผ่านด่านแล้ว ห้ามรื้อ · อ่าน APP-SPEC.md ในโฟลเดอร์เดียวกันเป็นสัญญาเดียวที่ยึด\nคุณรับผิดชอบบล็อก B11 (1 ใน 6 บล็อก): สคริปต์ฝั่งเครื่องเช่า train/eval/failover\nรายละเอียดงาน: สร้าง ai/train.py ai/eval.py ai/failover.py (ai/loadgen/loadgen.py มีแล้ว ห้ามรื้อ). ทุกตัวต้องรับ --help ได้โดยไม่ต้องมี GPU และต้องอ่าน SEED จาก env ไม่ hardcode. train.py: แทร็ก A ใช้ Ultralytics YOLO11s อย่างน้อย 10 epoch และต้องคัดลอก checkpoint ของ epoch ที่ 3 เป็น baseline.pt หลัง Ultralytics เขียนไฟล์ของ epoch นั้นแล้ว ห้ามใส่พารามิเตอร์ time= เพราะจะทำให้ไม่หยุดตาม epochs · แทร็ก B ใช้ Qwen3-VL-2B-Instruct + LoRA และห้ามตั้ง HF_HUB_OFFLINE=1 ตอนเทรน. eval.py: เขียน predictions.jsonl ที่มี request_id ทุกบรรทัดเพื่อให้จับคู่กับ nginx_access.log ได้ 1:1. failover.py: หยุด upstream หนึ่งตัวแล้ววัดว่าคำขอยังสำเร็จครบ. อ่าน BRIEF-ID42.md สำหรับค่าคงที่ของแต่ละแทร็ก\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn-final-42/app/ai/train.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn-final-42/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): รัน `python3 verify.py B11` ต้อง ok · และรัน `python3 ai/train.py --help`, `python3 ai/eval.py --help`, `python3 ai/failover.py --help` ได้จริงทั้ง 3 ตัวโดยไม่ error แปะผลกลับมา\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/train.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo2",
+   "started": "2026-12-23T02:35:51+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "(exit 1 มาจาก `grep -c` ที่นับ `time=` ได้ 0 ไม่ใช่ error ของสคริปต์)\n\nเขียน `ai/train.py`, `ai/eval.py` และ `ai/failover.py` ใน `/workspace/plans/cwn-final-42/app/ai/` ครบแล้ว `python3 verify.py B11` ได้ `[ ok ] B11` และ `--help` ของทั้ง 3 ตัวรันได้ rc=0 โดยไม่ต้องมี GPU\n\n- **ขอบเขตไฟล์:** คำสั่งบอกให้เขียนเฉพาะ `train.py` แต่เกณฑ์ verify ต้องมี `eval.py` และ `failover.py` ด้วย ผมจึงสร้างทั้งสามตัว ไม่ได้แตะไฟล์ของบล็อกอื่น\n- **ยังไม่ได้ทดสอบ:** แทร็ก A/B ของ `train.py` ยังไม่เคยรันจริง ต้องรันบนเครื่องเช่า และ `failover.py` ก็ยังไม่ได้ลองยิงกับ NGINX จริง",
+   "error": "",
+   "out": "/workspace/.agent-team/20261223-023546-twur/out/B11.md",
+   "ended": "2026-12-23T02:36:48+07:00",
+   "duration_s": 57.4,
+   "review": null
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B08",
+    "depends_on": [
+     "B07"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/cwn-final-42/app",
+    "timeout": 600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: เติมส่วนที่ยังขาดของเว็บ CWN ให้ผ่านประตูรับ verify.py ทุกด่าน · โครงพื้นฐาน (docker compose · Next.js · mock-ai · nginx · schema · rules) ทำเสร็จและผ่านด่านแล้ว ห้ามรื้อ · อ่าน APP-SPEC.md ในโฟลเดอร์เดียวกันเป็นสัญญาเดียวที่ยึด\nคุณรับผิดชอบบล็อก B08 (1 ใน 6 บล็อก): หน้า report + telemetry + CSV ตาม G9 G10 G11\nรายละเอียดงาน: เติม web/app/report/page.tsx (report-date เป็น input type=date ค่าเริ่มต้นเป็นวันนี้ตาม Asia/Bangkok, report-row พร้อม data-unit data-ok-rate data-alert data-total data-n-ok data-n-warn data-n-alert data-n-invalid data-n-error, ปุ่ม report-export-csv) และสร้าง web/app/telemetry/page.tsx (telemetry-pending, upstream-row พร้อม data-upstream data-state data-count). CSV ต้องมีหัวเรียงเป๋ะว่า date,unit,total,ok,warn,alert,invalid,error,ok_rate. ใช้ฟังก์ชันจาก web/lib/rules.ts เท่านั้นในการคำนวณอัตราปกติและธงแดง ห้ามคำนวณซ้ำเอง. total = OK+WARN+ALERT+INVALID+ERROR ไม่นับ QUEUED/PROCESSING. upstream-row data-state = down เมื่อคำขอล่าสุดไป upstream นั้นล้มเหลว หรือไม่มีคำตอบใน 30 วินาทีล่าสุดขณะที่ upstream อื่นมี\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn-final-42/app/web/app/telemetry/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn-final-42/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): รัน `python3 verify.py B08` แล้วต้อง ok ทุกบรรทัดและปิดท้ายว่า 'บล็อกที่ยังไม่ผ่าน : -' · แปะผลลัพธ์จริงกลับมา\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn-final-42/app/web/app/login/page.tsx (ผลของ B07: หน้า login + submit + results พร้อม data-testid และสิทธิ์ตาม G12)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/telemetry/page.tsx\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B07"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-23T02:36:23+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "เขียน [web/app/telemetry/page.tsx](/workspace/plans/cwn-final-42/app/web/app/telemetry/page.tsx) แล้ว ผ่าน `python3 verify.py B08` ทุกด่าน",
+   "error": "",
+   "out": "/workspace/.agent-team/20261223-023546-twur/out/B08.md",
+   "ended": "2026-12-23T02:37:21+07:00",
+   "duration_s": 57.7,
+   "review": null
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B09",
+    "depends_on": [
+     "B07"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/cwn-final-42/app",
+    "timeout": 600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: เติมส่วนที่ยังขาดของเว็บ CWN ให้ผ่านประตูรับ verify.py ทุกด่าน · โครงพื้นฐาน (docker compose · Next.js · mock-ai · nginx · schema · rules) ทำเสร็จและผ่านด่านแล้ว ห้ามรื้อ · อ่าน APP-SPEC.md ในโฟลเดอร์เดียวกันเป็นสัญญาเดียวที่ยึด\nคุณรับผิดชอบบล็อก B09 (1 ใน 6 บล็อก): API ทดสอบ reset/dispatcher + BUG_MODE 3 จุด\nรายละเอียดงาน: เติม web/app/api/test/route.ts ให้ครบ: เปิดทำงานเฉพาะเมื่อ ENABLE_TEST_API=1 และ header X-Test-Key ตรงกับ TEST_KEY, POST /api/test/reset ล้าง items/ผล/รายงานแต่คงบัญชีผู้ใช้ ตั้ง dispatcher เป็นทำงาน และตั้ง seq กลับเป็น 0, POST /api/test/dispatcher รับ {paused:true|false}. จากนั้นทำ BUG_MODE=1 ให้กติกาผิดที่ค่าขอบ 3 ข้อ เลือกจาก R1-R4 และ G3-G6 แล้วเขียน docs/BUGS-SECRET.md ระบุเป็นรายการว่าแก้กติกาข้อไหน ผิดอย่างไร ที่ค่าขอบใด อย่างน้อย 3 ข้อ. BUG_MODE=0 ต้องถูกต้องเสมอ\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn-final-42/app/docs/BUGS-SECRET.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn-final-42/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): รัน `python3 verify.py B09` แล้วต้อง ok ทุกบรรทัด · และต้องแสดงว่ารัน `BUG_MODE=1` แล้วกติกาผิดจริง 3 ข้อโดยยกตัวอย่างค่าขอบที่เปลี่ยนผล\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn-final-42/app/web/app/login/page.tsx (ผลของ B07: หน้า login + submit + results พร้อม data-testid และสิทธิ์ตาม G12)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ docs/BUGS-SECRET.md\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B07"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-23T02:36:23+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "เขียน [docs/BUGS-SECRET.md](/workspace/plans/cwn-final-42/app/docs/BUGS-SECRET.md) พร้อมตัวอย่างค่าขอบ แต่เกณฑ์ยังไม่ผ่าน: `python3 verify.py B09` ล้มเหลวเพราะ route ขาดการตรวจ `X-Test-Key` (และยังไม่มีการยืนยันว่า BUG_MODE=1 ทำให้กติกาผิดจริง)",
+   "error": "",
+   "out": "/workspace/.agent-team/20261223-023546-twur/out/B09.md",
+   "ended": "2026-12-23T02:36:58+07:00",
+   "duration_s": 35.1,
+   "review": null
+  },
+  "B14": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B14",
+    "depends_on": [
+     "B08",
+     "B09",
+     "B11"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/cwn-final-42/app",
+    "timeout": 600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: เติมส่วนที่ยังขาดของเว็บ CWN ให้ผ่านประตูรับ verify.py ทุกด่าน · โครงพื้นฐาน (docker compose · Next.js · mock-ai · nginx · schema · rules) ทำเสร็จและผ่านด่านแล้ว ห้ามรื้อ · อ่าน APP-SPEC.md ในโฟลเดอร์เดียวกันเป็นสัญญาเดียวที่ยึด\nคุณรับผิดชอบบล็อก B14 (1 ใน 6 บล็อก): ชุดทดสอบ Playwright ครอบ DoD 14 ข้อ\nรายละเอียดงาน: สร้าง tests/ ที่มี playwright.config.ts และไฟล์ *.spec.ts ครอบ Definition of Done ทั้ง 14 ข้อในหัวข้อ 11 ของ APP-SPEC.md โดยยิงที่ค่าขอบจริง: ชุด 30 รับ/31 ปฏิเสธ/0 ปฏิเสธ, ไฟล์ 5MB พอดีรับ/+1 ไบต์ปฏิเสธ, ด่วน 5 รับ/6 ปฏิเสธ, หยุด dispatcher แล้วส่งปกติ 10 + ด่วน 10 แล้วเปิด ตรวจ data-seq ว่าด่วนติดกันไม่เกิน 4 ขณะมีปกติรอ, fail2 ได้ data-attempts=3 และสำเร็จ, poison ได้ ERROR data-attempts=3, ค้าง 200 รับแต่ 201 ได้ 429 พร้อม Retry-After 60, override เหตุผล 9 ตัวอักษรปฏิเสธ 10 ตัวรับ, staff2 ไม่เห็นของ U1, staff1 เปิด /telemetry ไม่ได้, admin1 ส่งงานไม่ได้. ใช้ POST /api/test/reset ก่อนทุกเทส\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn-final-42/app/tests/dod.spec.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn-final-42/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): รัน `npx playwright test` แล้วต้องผ่านทุกเคส และรัน `python3 verify.py` ทั้งหมดแล้วต้องขึ้น 'บล็อกที่ยังไม่ผ่าน : -' · แปะจำนวนเทสที่ผ่าน/ทั้งหมดกลับมา\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn-final-42/app/web/app/telemetry/page.tsx (ผลของ B08: หน้า report + telemetry + CSV ตาม G9 G10 G11)\n- /workspace/plans/cwn-final-42/app/docs/BUGS-SECRET.md (ผลของ B09: API ทดสอบ reset/dispatcher + BUG_MODE 3 จุด)\n- /workspace/plans/cwn-final-42/app/ai/train.py (ผลของ B11: สคริปต์ฝั่งเครื่องเช่า train/eval/failover)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ tests/dod.spec.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B08",
+    "B09",
+    "B11"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-23T02:37:21+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "ผมเขียนชุดทดสอบเสร็จแล้ว แต่ยังไม่ได้รันกับระบบจริง เกณฑ์เสร็จจึงยังไม่ครบ\n\n- **ไฟล์ที่เขียน:** `/workspace/plans/cwn-final-42/app/tests/dod.spec.ts` (15 เคส ครอบ DoD ทั้ง 14 ข้อ) กับ `tests/playwright.config.ts` และ `tests/package.json` ผมติดตั้ง `@playwright/test` ใน `tests/` แล้ว\n- **สิ่งที่ตรวจแล้ว:** `playwright test --list` เห็นครบ 15 เคส และ `python3 verify.py B14` ผ่าน (ด่าน B14 อย่างเดียว) ผมไม่ได้เช็กชนิดข้อมูล TypeScript เพราะ `tsc` ยังไม่ได้ติดตั้ง\n- **ผ่าน/ทั้งหมด:** 0/15 เพราะยังไม่ได้รัน ระบบที่พอร์ต 3430 ยังไม่ขึ้น และ `verify.py` ทั้งหมดยังเหลือ B04 B06 B07 B09 ไม่ผ่าน\n- **ที่ต้องมีก่อนรันได้:**\n  - มีหน้า `/submit` (B07) แต่เทสไม่ได้เปิดหน้านี้ เพราะส่งงานผ่าน `POST /api/batches` โดยตรง\n  - มี `/api/test/reset` และ `/api/test/dispatcher` ตรงตามสเปกข้อ 5 พร้อมตรวจ `X-Test-Key` ตอนนี้ route ของ B09 รับแค่ `/api/test?action=...` และยังไม่ตรวจ key\n  - มี `/api/items/override` ที่ฟอร์มใน `/results` เรียก (ผมไม่พบ route นี้ในโค้ด)\n  - รันเทสด้วย `cd tests && npx playwright test` หลังเปิดระบบ DoD13 จะสั่ง `docker compose stop mock-ai-1` เอง",
+   "error": "",
+   "out": "/workspace/.agent-team/20261223-023546-twur/out/B14.md",
+   "ended": "2026-12-23T02:38:49+07:00",
+   "duration_s": 88.3,
+   "review": null
+  },
+  "B13": {
+   "status": "bad_output",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B13",
+    "depends_on": [
+     "B14"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/cwn-final-42/app",
+    "timeout": 600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: เติมส่วนที่ยังขาดของเว็บ CWN ให้ผ่านประตูรับ verify.py ทุกด่าน · โครงพื้นฐาน (docker compose · Next.js · mock-ai · nginx · schema · rules) ทำเสร็จและผ่านด่านแล้ว ห้ามรื้อ · อ่าน APP-SPEC.md ในโฟลเดอร์เดียวกันเป็นสัญญาเดียวที่ยึด\nคุณรับผิดชอบบล็อก B13 (1 ใน 6 บล็อก): ตรวจไขว้ทั้งระบบกับ DoD 14 ข้อ\nรายละเอียดงาน: ไล่ DoD 14 ข้อใน APP-SPEC.md หัวข้อ 11 ทีละข้อกับโค้ดจริงและผลรันจริง เขียน REVIEW.md ที่แต่ละข้อระบุ: ผ่าน/ไม่ผ่าน, หลักฐานที่ใช้ตัดสิน (ชื่อไฟล์+บรรทัด หรือเอาต์พุตคำสั่ง), และถ้าไม่ผ่านให้บอกว่าต้องแก้อะไร. ห้ามเขียนว่าผ่านโดยไม่มีหลักฐานที่ตรวจซ้ำได้ ถ้าไม่ได้ตรวจให้เขียนว่า 'ไม่ได้ตรวจ' ตรง ๆ\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn-final-42/app/REVIEW.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn-final-42/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): REVIEW.md มีครบ 14 ข้อ แต่ละข้อมีหลักฐานอ้างอิงได้จริง และ `python3 verify.py` ขึ้น 'บล็อกที่ยังไม่ผ่าน : -'\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn-final-42/app/tests/dod.spec.ts (ผลของ B14: ชุดทดสอบ Playwright ครอบ DoD 14 ข้อ)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ REVIEW.md\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "criteria": "REVIEW.md มีครบ 14 ข้อ แต่ละข้อมีหลักฐานอ้างอิงได้จริง และ `python3 verify.py` ขึ้น 'บล็อกที่ยังไม่ผ่าน : -' · ไฟล์ /workspace/plans/cwn-final-42/app/REVIEW.md มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 2,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B14"
+   ],
+   "started": "2026-12-23T02:38:50+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "rounds": 2,
+   "value": "เขียน `/workspace/plans/cwn-final-42/app/REVIEW.md` ฉบับแก้ไขแล้ว ครบ 14 ข้อ แต่ยังไม่ผ่านเกณฑ์เสร็จ เพราะ `python3 verify.py` ยังขึ้น \"ยังไม่ผ่าน: B07 B09\" ซึ่งเป็นบล็อกของคนอื่น ผมแก้ไม่ได้ ตอนนี้ผ่าน 11/13 เมื่อสแตกขึ้น\n\nข้อ 1 ตรวจจริงแล้วและผ่าน (`/api/health` ตอบ 200) ส่วนข้ออื่นยังไม่มีผล Playwright ที่ผ่าน เพราะเคสที่รันล้มที่ `/api/test/reset` ซึ่งยังตอบ 404 ข้อที่ไม่มีหลักฐานจากการรันจริงผมเขียนว่า \"ไม่ได้ตรวจ\"\n\nสแตกที่ผมสั่งขึ้นยังรันอยู่ ไม่ได้ `down`",
+   "error": "ไม่ได้ APPROVED ภายใน max_rounds=2",
+   "out": "/workspace/.agent-team/20261223-023546-twur/out/B13.md",
+   "ended": "2026-12-23T02:43:54+07:00",
+   "duration_s": 304.3,
+   "review": null
+  }
+ },
+ "accounts": {
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.7s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-23T02:35:46+07:00",
+    "source": "/usage",
+    "session_pct": 4,
+    "session_resets": "Dec 23, 6:30am (Asia/Bangkok)",
+    "week_pct": 62,
+    "week_resets": "Dec 23, 8am (Asia/Bangkok)"
+   }
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.0s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-23T02:35:48+07:00",
+    "source": "/usage",
+    "session_pct": 19,
+    "session_resets": "Dec 23, 5am (Asia/Bangkok)",
+    "week_pct": 58,
+    "week_resets": "Dec 23, 12pm (Asia/Bangkok)"
+   }
+  },
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.6s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-11-22T21:27:58+07:00",
+    "primary": {
+     "used_percent": 0.0,
+     "window_minutes": 43200,
+     "resets": "2026-12-22 21:27"
+    },
+    "week_pct": 0,
+    "plan": "free"
+   }
+  },
+  "cyolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.8s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo2",
+    "source": "sessions rollout",
+    "as_of": null,
+    "note": "ไม่มีข้อมูล (ยังไม่มี rollout ที่ไม่ใช่ ephemeral) ใช้ quota --refresh"
+   }
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "yolo1",
+  "yolo2",
+  "cyolo1",
+  "cyolo2"
+ ]
+}
